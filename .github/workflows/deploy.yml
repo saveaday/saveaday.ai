@@ -20,7 +20,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Verify checkout before enabling public signup
+        if: vars.SAVEADAY_SELF_SERVICE == 'enabled'
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --max-time 15 https://checkout.saveaday.ai/api/commerce/catalog |
+            jq --exit-status --slurp 'length == 1 and (.[0] | .mode == "live" and .dashboardSuffix == "saveaday.ai" and .checkoutReady == true)'
       - run: npm run build
+        env:
+          NEXT_PUBLIC_SELF_SERVICE: ${{ vars.SAVEADAY_SELF_SERVICE }}
       - run: npm run typecheck
       - run: npm run check:enquiries
       - run: cp CNAME out/CNAME

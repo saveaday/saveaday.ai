@@ -6,6 +6,6 @@ Copied from the existing `bigmints/saveaday.ai` website on 2026-10-05, retaining
 - `npm run dev` — port 3009
 - `npm run build` — static export in `out/`
 
-Publish the static export to the existing GitHub Pages site. `saveaday.ai` redirects to `www.saveaday.ai`, matching the existing Pages domain. Set `NEXT_PUBLIC_APP_URL` at build time to change the sign-in destination; its default is the existing verified production dashboard. Demo requests open an email to hello@saveaday.ai; no lead-storage service or public signup is claimed.
+Publish the static export to the existing GitHub Pages site. `saveaday.ai` redirects to `www.saveaday.ai`, matching the existing Pages domain. Set `NEXT_PUBLIC_APP_URL` at build time to change the sign-in destination; its default is the existing verified production dashboard. Demo requests use the Saveaday enquiry form and include an email fallback. After validating the live subscription-to-workspace journey, enable self-service with the GitHub Actions variable `SAVEADAY_SELF_SERVICE=enabled` and run the Pages workflow. The build checks the live catalogue and available capacity before publishing checkout links. Clearing the variable and redeploying restores assisted signup.
 
 Canonical scope: [Saveaday rebrand specification](../../.factory/product/specs/saveaday-rebrand.md). Legacy website source and Git history remain in the original repository.

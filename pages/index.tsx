@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Head from "next/head";
 import { ArrowRight } from "lucide-react";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, GET_STARTED_URL } from "@/lib/site";
 import HeroSection from "@/components/HeroSection";
 import PageShell from "@/components/PageShell";
 import BusinessUseCases from "@/components/BusinessUseCases";
@@ -17,6 +17,6 @@ export default function HomePage() {
     <HeroSection />
     <BusinessUseCases />
     <ProfessionalsSection />
-    <section className="bg-[#f3edf6] px-5 py-14 sm:px-8 lg:px-12"><div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-7 md:flex-row md:items-center"><h2 className="display-heading">Make space for<br /><em>a better working day.</em></h2><Link href="/demo/" className="inline-flex min-h-14 shrink-0 items-center justify-center gap-6 bg-[#211a26] px-7 py-4 text-sm font-semibold text-white hover:bg-[#302735]">See it for your business <ArrowRight size={18} aria-hidden="true" /></Link></div></section>
+    <section className="bg-[#f3edf6] px-5 py-14 sm:px-8 lg:px-12"><div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-7 md:flex-row md:items-center"><h2 className="display-heading">Make space for<br /><em>a better working day.</em></h2><Link href={GET_STARTED_URL || "/demo/"} className="inline-flex min-h-14 shrink-0 items-center justify-center gap-6 bg-[#211a26] px-7 py-4 text-sm font-semibold text-white hover:bg-[#302735]">{GET_STARTED_URL ? "Get started" : "See it for your business"} <ArrowRight size={18} aria-hidden="true" /></Link></div></section>
   </PageShell>;
 }
