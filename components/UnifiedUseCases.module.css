@@ -12,7 +12,8 @@
 .tabs button:hover { border-color: #776b7e; }
 .panel[hidden] { display: none; }
 .panel:focus-visible { outline: 2px solid #776b7e; outline-offset: 8px; }
-.storyTitle { font-size: 21px; line-height: 1.3; letter-spacing: -.025em; font-weight: 500; margin: 25px 0 22px; }
+.storyTitle { font-size: 21px; line-height: 1.3; letter-spacing: -.025em; font-weight: 500; margin: 25px 0 8px; }
+.story { max-width: 75ch; margin: 0 0 24px; font-size: 16px; line-height: 1.6; }
 .journey { display: grid; grid-template-columns: 1fr 30px 1.12fr 30px 1fr; align-items: stretch; }
 .stage { min-width: 0; display: flex; flex-direction: column; }
 .stage h4 { display: flex; gap: 9px; align-items: center; font-size: 12px; font-weight: 500; margin: 0 0 14px; }

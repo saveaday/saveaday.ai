@@ -28,7 +28,7 @@ export default function WebsiteEnquiry({kind}: {kind: 'contact' | 'demo'}) {
         <section id="enquiry-form" tabIndex={-1} className={styles.card} aria-label={`${title} form`}>
           <iframe src={url} title={`${title} — Saveaday`} className={demo ? styles.demoFrame : styles.contactFrame} referrerPolicy="strict-origin-when-cross-origin" />
           <div className={styles.help}>
-            <p>Form not loading? <a href={url} target="_blank" rel="noopener noreferrer">Open it in a new tab ↗</a></p>
+            <p>Form not loading? <a href={url} target="_blank" rel="noopener noreferrer">Open it in a new tab ↗</a> or <a href={`mailto:${CONTACT_EMAIL}`}>email the team</a>.</p>
             <p>Your details are stored for the team to respond to this enquiry. This does not subscribe you to marketing.</p>
             <Link href="/privacy/">Privacy and deletion requests</Link>
           </div>
